@@ -71,13 +71,13 @@ This is a single-module project (no sub-modules).
 - **Jackson** 2.9.9 — JSON serialization (in generated output)
 - **OSGi Core + Compendium** 6.0.0 — service registration and configuration (in generated output)
 - **Mustache** — template engine for code generation (bundled in openapi-generator)
-- **Lombok** 1.18.34 — annotation processing (delombok for javadoc)
+- **Lombok** 1.18.48 — annotation processing (delombok for javadoc)
 
 ### Build & Quality
 - **Maven** 3.9.4+ with Maven Wrapper
 - **JUnit 4.13** — unit testing
 - **Maven Invoker Plugin** — integration testing
-- **JaCoCo** 0.8.12 — code coverage
+- **JaCoCo** 0.8.16 — code coverage
 - **SonarQube** (via sonar-maven-plugin 3.9.1) — code quality analysis
 - **flatten-maven-plugin** 1.2.7 — CI-friendly `${revision}` version resolution
 
