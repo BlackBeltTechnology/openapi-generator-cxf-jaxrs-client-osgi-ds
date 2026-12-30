@@ -7,7 +7,7 @@ Key facts:
 - Single-module project built on OpenAPI Generator 4.2.2
 - Extends `JavaCXFClientCodegen` with custom Mustache templates for OSGi DS activator and Maven POM generation
 - Generated activator creates CXF client proxies via `JAXRSClientFactory` and registers each API interface as an OSGi service
-- Runtime stack: Apache CXF 3.3.0, Jackson 2.9.9, OSGi Core + Compendium 6.0.0
+- Runtime stack: Apache CXF 4.2.5, Jackson 2.23.1, OSGi Core + Compendium 6.0.0
 - License: Apache License 2.0
 
 ## Docs
@@ -31,6 +31,6 @@ Key facts:
 
 ## Optional
 
-- [pom.xml](pom.xml): Project build configuration with CI-friendly ${revision} versioning (1.0.2-SNAPSHOT)
+- [pom.xml](pom.xml): Project build configuration with CI-friendly ${revision} versioning (2.0.0-SNAPSHOT)
 - [.github/workflows/build.yml](.github/workflows/build.yml): CI/CD pipeline (build, test, deploy, tag)
 - [LICENSE.txt](LICENSE.txt): Apache License 2.0 text
