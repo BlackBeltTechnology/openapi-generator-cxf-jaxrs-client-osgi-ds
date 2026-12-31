@@ -175,10 +175,10 @@ graph LR
     end
 
     subgraph "Runtime Dependencies"
-        CXF["Apache CXF 3.3.0<br/>(JAX-RS client + logging)"]
-        Jackson["Jackson 2.9.9<br/>(JSON provider)"]
+        CXF["Apache CXF 4.2.5<br/>(JAX-RS client + logging)"]
+        Jackson["Jackson 2.23.1<br/>(JSON provider)"]
         OSGi["OSGi Core + Compendium 6.0.0"]
-        Swagger["Swagger JAX-RS 1.5.18"]
+        Swagger["Swagger Annotations 1.5.18"]
     end
 
     Activator --> CXF
@@ -189,6 +189,12 @@ graph LR
 ```
 
 ## Release Notes
+
+### 2.0.0
+- Generated code uses `jakarta.ws.rs` and `jakarta.xml.bind`, with CXF 4 and the Jackson Jakarta provider. It needs Karaf 4.5; there is no `javax` variant any more
+- Import range of JAX-RS API is `jakarta.ws.rs;version="[4,5)"`
+- `io.swagger.jaxrs.PATCH` is replaced by `jakarta.ws.rs.PATCH`, the generated POM depends on `swagger-annotations` instead of `swagger-jaxrs`
+- The API, API test and model templates are now `osgi/ds/api.mustache`, `osgi/ds/api_test.mustache`, `osgi/ds/model.mustache` and `osgi/ds/pojo.mustache`: rename your copies if you override them with `templateDir`
 
 ### 1.0.1
 - Fixed `@Deactivate` method — previously two activate methods were generated

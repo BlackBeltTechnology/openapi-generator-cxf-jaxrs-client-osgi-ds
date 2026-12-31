@@ -27,6 +27,8 @@ import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.JavaCXFClientCodegen;
 
 import java.io.File;
+import java.util.Map;
+
 public class JavaCXFClientOsgiDsCodegen extends JavaCXFClientCodegen {
 
     public static final String ACTIVATOR_PACKAGE = "activatorPackage";
@@ -44,10 +46,19 @@ public class JavaCXFClientOsgiDsCodegen extends JavaCXFClientCodegen {
         super();
         outputFolder = "generated-code/JavaJaxRS-CXF-Osgi-Ds";
 
+        // Jakarta variants of the templates of the parent, which still import the javax packages
+        replaceTemplate(apiTemplateFiles, "api.mustache");
+        replaceTemplate(apiTestTemplateFiles, "api_test.mustache");
+        replaceTemplate(modelTemplateFiles, "model.mustache");
+
         cliOptions.add(new CliOption(ACTIVATOR_PACKAGE, "Default activator package").defaultValue(this.getActivatorPackage()));
         cliOptions.add(CliOption.newBoolean(ACTIVATOR_DS_CONFIGURATION_REQUIRED, "Activator DS configuration required"));
         cliOptions.add(CliOption.newBoolean(USE_GZIP_FEATURE, "Use Gzip Feature"));
         cliOptions.add(CliOption.newBoolean(USE_LOGGING_FEATURE, "Use Logging Feature"));
+    }
+
+    private static void replaceTemplate(Map<String, String> templateFiles, String template) {
+        templateFiles.put("osgi/ds/" + template, templateFiles.remove(template));
     }
 
     @Override
