@@ -60,9 +60,7 @@ This is a single-module project (no sub-modules).
 | Component | Type | Purpose |
 |-----------|------|---------|
 | `JavaCXFClientOsgiDsCodegen` | Generator class | Extends `JavaCXFClientCodegen` to add OSGi DS support; registers via Java SPI |
-| `modelServiceActivator.mustache` | Mustache template | Generates `ClientApiServiceActivator.java` — an OSGi `@Component` that creates CXF client proxies and registers them as services |
-| `pom.mustache` | Mustache template | Generates the output project's POM with `bundle` packaging, CXF/Jackson/OSGi dependencies |
-| `api`, `api_test`, `model`, `pojo.mustache` | Mustache templates | Copies of the openapi-generator 4.2.2 CXF templates with `jakarta` imports; compare them again when openapi-generator is updated |
+| Templates in `src/main/resources/JavaJaxRS/cxf/osgi/ds` | Mustache templates | OSGi activator and project POM, and copies of the openapi-generator 4.2.2 CXF templates with `jakarta` imports; compare the copies again when openapi-generator is updated. Rows are in the `AGENTS.md` there |
 | `JakartaOutputTest` | Test | Generates from the sample spec and checks that the output uses only Jakarta APIs |
 | `SampleRunner` | Test | Programmatically runs the generator against a sample OpenAPI spec |
 | `src/it/k8s/` | Integration test | Maven Invoker test that verifies generated code compiles and passes tests |
