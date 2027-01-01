@@ -32,12 +32,14 @@
 │   │   └── JavaCXFClientOsgiDsCodegen.java        # The sole generator class
 │   ├── main/resources/
 │   │   ├── JavaJaxRS/cxf/osgi/ds/
+│   │   │   ├── api, api_test, model, pojo.mustache     # Jakarta copies of the parent templates
 │   │   │   ├── modelServiceActivator.mustache      # OSGi DS activator template
 │   │   │   └── pom.mustache                        # Generated project POM template
 │   │   └── META-INF/services/
 │   │       └── org.openapitools.codegen.CodegenConfig  # SPI registration
 │   └── test/
-│       ├── java/hu/blackbelt/openapi/SampleRunner.java # Unit test
+│       ├── java/hu/blackbelt/openapi/JakartaOutputTest.java # Unit test
+│       ├── java/hu/blackbelt/openapi/SampleRunner.java # Manual run, not matched by surefire
 │       └── resources/test.yaml                     # Test OpenAPI spec
 ├── src/it/k8s/                                     # Integration test (Maven Invoker)
 │   ├── pom.xml                                     # Invoker test POM
@@ -60,6 +62,8 @@ This is a single-module project (no sub-modules).
 | `JavaCXFClientOsgiDsCodegen` | Generator class | Extends `JavaCXFClientCodegen` to add OSGi DS support; registers via Java SPI |
 | `modelServiceActivator.mustache` | Mustache template | Generates `ClientApiServiceActivator.java` — an OSGi `@Component` that creates CXF client proxies and registers them as services |
 | `pom.mustache` | Mustache template | Generates the output project's POM with `bundle` packaging, CXF/Jackson/OSGi dependencies |
+| `api`, `api_test`, `model`, `pojo.mustache` | Mustache templates | Copies of the openapi-generator 4.2.2 CXF templates with `jakarta` imports; compare them again when openapi-generator is updated |
+| `JakartaOutputTest` | Test | Generates from the sample spec and checks that the output uses only Jakarta APIs |
 | `SampleRunner` | Test | Programmatically runs the generator against a sample OpenAPI spec |
 | `src/it/k8s/` | Integration test | Maven Invoker test that verifies generated code compiles and passes tests |
 
@@ -67,8 +71,8 @@ This is a single-module project (no sub-modules).
 
 ### Core Technologies
 - **OpenAPI Generator** 4.2.2 — code generation framework
-- **Apache CXF** 3.3.0 — JAX-RS client implementation (in generated output)
-- **Jackson** 2.9.9 — JSON serialization (in generated output)
+- **Apache CXF** 4.2.5 — JAX-RS client implementation (in generated output)
+- **Jackson** 2.23.1 — JSON serialization (in generated output)
 - **OSGi Core + Compendium** 6.0.0 — service registration and configuration (in generated output)
 - **Mustache** — template engine for code generation (bundled in openapi-generator)
 - **Lombok** 1.18.48 — annotation processing (delombok for javadoc)
@@ -115,7 +119,7 @@ This is a single-module project (no sub-modules).
 
 | File | Purpose |
 |------|---------|
-| `pom.xml` | Project build configuration; version managed via `${revision}` property (1.0.2-SNAPSHOT) |
+| `pom.xml` | Project build configuration; version managed via `${revision}` property (2.0.0-SNAPSHOT) |
 | `.mvn/jvm.config` | JVM settings for Maven: `-Xms1024m -Xmx2048m` |
 | `.mvn/extensions.xml` | Maven extensions: wagon-file, wagon-webdav, buildtime, profile-activator |
 | `src/main/resources/META-INF/services/org.openapitools.codegen.CodegenConfig` | Java SPI service registration for the generator |
@@ -133,7 +137,7 @@ This is a single-module project (no sub-modules).
 ## Git Workflow
 
 - **Main Branch:** `develop`
-- **Versioning:** CI-friendly `${revision}` property (currently 1.0.2-SNAPSHOT)
+- **Versioning:** CI-friendly `${revision}` property (currently 2.0.0-SNAPSHOT)
 - **Branch naming:** `feature/JNG-NUMBER_summary`, `bugfix/JNG-NUMBER_summary`, `release/X.Y-betaN`
 - **Golden rule:** Every commit must reference a JIRA ticket (`JNG-xxx`)
 - **CI/CD:** GitHub Actions with workflows for build, release, merge-pr, and master release creation
@@ -141,7 +145,7 @@ This is a single-module project (no sub-modules).
 ## Important Notes
 
 1. This is a **single-class generator** — all customization logic lives in `JavaCXFClientOsgiDsCodegen.java`
-2. The generator **clears all default supporting files** from the parent class and replaces them with its own two Mustache templates
+2. The generator **clears all default supporting files** from the parent class and replaces them with its own two Mustache templates; the API, API test and model templates are replaced by the Jakarta copies in `osgi/ds/`
 3. The `apiFilename()` override redirects `*ServiceActivator.mustache` output to the `activatorPackage` directory instead of the API package
 4. The generated output uses **`bundle` packaging** (via maven-bundle-plugin) — it is an OSGi bundle, not a regular JAR
 5. The generator is registered via **Java SPI** (`META-INF/services/org.openapitools.codegen.CodegenConfig`), which is how OpenAPI Generator discovers it at runtime

@@ -20,8 +20,8 @@
         <maven.compiler.source>21</maven.compiler.source>
         <openapi-codegen-version>4.2.2</openapi-codegen-version>
         <deployOnly>false</deployOnly>
-        <karaf-version>4.4.7</karaf-version>
-        <revision>1.0.2-SNAPSHOT</revision>
+        <karaf-version>4.5.1</karaf-version>
+        <revision>2.0.0-SNAPSHOT</revision>
 
         <surefire-version>3.5.1</surefire-version>
         <!--suppress UnresolvedMavenProperty -->
@@ -190,6 +190,10 @@
                     <version>${surefire-version}</version>
                     <configuration>
                         <trimStackTrace>false</trimStackTrace>
+                        <!-- logback 1.5 needs slf4j 2, the generator uses slf4j 1; openapi-generator-cli contains a logger -->
+                        <classpathDependencyExcludes>
+                            <classpathDependencyExclude>ch.qos.logback:logback-classic</classpathDependencyExclude>
+                        </classpathDependencyExcludes>
                         <systemPropertyVariables>
                             <logback.configurationFile>${logback-test-config}</logback.configurationFile>
                         </systemPropertyVariables>
